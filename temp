@@ -1,0 +1,29 @@
+
+void drawCircle(SDL_Renderer * renderer,int cx,int cy,int r){
+    int x = r;
+    int y = 0;
+    int d = 1-r;
+    while(x>=y){
+        SDL_RenderDrawPoint(renderer,cx+x,cy+y);
+        SDL_RenderDrawPoint(renderer,cx+y,cy+x);
+        SDL_RenderDrawPoint(renderer,cx-y,cy+x);
+        SDL_RenderDrawPoint(renderer,cx-x,cy+y);
+        SDL_RenderDrawPoint(renderer,cx-x,cy-y);
+        SDL_RenderDrawPoint(renderer,cx-y,cy-x);
+        SDL_RenderDrawPoint(renderer,cx+y,cy-x);
+        SDL_RenderDrawPoint(renderer,cx+x,cy-y);
+        y++;
+        if(d<=0) d +=2*y+1;
+        else{
+            x--;
+            d += 2*(y-x) + 1;
+        }
+    }
+}
+
+void drawFilledCircle(SDL_Renderer * renderer,int cx,int cy,int r){
+    for(int y = -r;y<=r;y++){
+        int x = (int)sqrt(r*r -y*y);
+        SDL_RenderDrawLine(renderer,cx-x,cy+y,cx+x,cy+y);
+    }
+}
